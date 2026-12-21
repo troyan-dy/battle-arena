@@ -72,7 +72,7 @@ def main() -> None:
     rig = load_rigs()[name]
     print_legend(rig['parts'])
     rendered = sheet(name, rig)
-    rendered.resize((rendered.width * 2, rendered.height * 2), Image.NEAREST).save(out)
+    rendered.resize((rendered.width * 2, rendered.height * 2), Image.Resampling.NEAREST).save(out)
 
 
 if __name__ == '__main__':

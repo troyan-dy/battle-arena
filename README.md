@@ -1,5 +1,7 @@
 # Пиксельная арена
 
+[![CI](https://github.com/troyan-dy/battle-arena/actions/workflows/ci.yml/badge.svg)](https://github.com/troyan-dy/battle-arena/actions/workflows/ci.yml)
+
 Браузерная игра в жанре horde survival (как Vampire Survivors): вид сверху 3/4, HD pixel art, тёмное фэнтези. Сделана по
 референсу `ref.png` скиллом [ref2game](https://github.com/studioigor/ref2game). Арт сгенерирован (Codex image_gen), всё
 движущееся — код: крошечный движок на WebGL2, cut-out риги, эффекты, свет, звук.
@@ -32,7 +34,7 @@ WebGL нельзя открыть с `file://`, нужен любой стати
 | Esc | пауза |
 | R | новый забег |
 
-`?auto=1` в адресе сразу запускает бесконечный автоплей.
+`?auto=1` в адресе сразу запускает бесконечный автоплей; `?dev` постоянно показывает строку отладки (FPS, скорость, горячие клавиши).
 
 ## Что в игре
 
@@ -75,11 +77,20 @@ python3 tools/finish.py skeleton   # один ассет (ключ, грейд, 
 
 ## Проверки
 
+Локальные проверки (то же, что запускает CI; `ref2game` не нужен):
+
+```bash
+for f in live/*.js live/*.cjs; do node --check "$f"; done   # синтаксис JS
+node live/tune.cjs                                          # демо доходит до своих моментов и selfCheck
+python3 -m compileall -q tools                              # компиляция tools/
+flake8 .                                                    # wemake-python-styleguide для tools/ (конфиг в setup.cfg)
+```
+
+Расширенные проверки и сборка через скилл `ref2game`:
+
 ```bash
 S=~/.claude/skills/ref2game/scripts
 node $S/qa.mjs                     # HUD в худших случаях, точка вылета снарядов, походка ригов, эффекты
-node live/tune.cjs                 # демо доходит до своих моментов
-flake8 .                           # wemake-python-styleguide для tools/ (конфиг в setup.cfg)
 node $S/livecheck.mjs --shots 2    # ошибки страницы и fps
 python3 $S/pack.py --name pixel-arena --zip   # статическая сборка в dist/
 ```

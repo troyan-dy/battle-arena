@@ -25,7 +25,7 @@ def hulking_ghoul() -> Image.Image:
     ghoul = Image.open('art/gen/ghoul.png').convert(RGBA)
     ghoul = ghoul.crop(ghoul.getbbox())
     size = (round(ghoul.width * GROW_WIDTH), round(ghoul.height * GROW_HEIGHT))
-    return ghoul.resize(size, Image.NEAREST)
+    return ghoul.resize(size, Image.Resampling.NEAREST)
 
 
 def eye_mask(rgb: np.ndarray) -> np.ndarray:
