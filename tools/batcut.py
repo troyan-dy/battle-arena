@@ -69,7 +69,7 @@ def save_parts(pixels: np.ndarray, box: tuple, canvas: tuple) -> None:
         part_pixels = pixels.copy()
         part_pixels[~mask] = 0
         part_image = Image.fromarray(part_pixels).crop(box)
-        part_image.resize(canvas, Image.LANCZOS).save(f'art/gen/bat__{part}.png')
+        part_image.resize(canvas, Image.Resampling.LANCZOS).save(f'art/gen/bat__{part}.png')
 
 
 def rig_meta(box: tuple, scale: float, width: int, canvas: tuple) -> dict:
